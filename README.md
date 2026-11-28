@@ -1,3 +1,4 @@
+# Apeture 🎬
 # Aperture 🎬
 
 A responsive, purple-blue movie discovery website built with **React, HTML, CSS, Tailwind CSS, JavaScript and Vite**. Powered by the TMDB API. Made to be easy to study, modify, and extend as a beginner.
@@ -23,7 +24,7 @@ A responsive, purple-blue movie discovery website built with **React, HTML, CSS,
 
 ## Start locally (Windows / VS Code)
 
-1. Extract the project ZIP, then open the `aperture` folder in VS Code.
+1. Extract the project ZIP, then open the `cineverse` folder in VS Code.
 2. Open **Terminal → New Terminal**.
 3. Install dependencies:
 
