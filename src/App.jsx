@@ -4,7 +4,8 @@ import MovieCard from './components/MovieCard'
 import MovieModal from './components/MovieModal'
 import { categories, genres, hasApiKey, imageUrl, tmdb } from './lib/tmdb'
 import { loadSaved, saveSaved } from './lib/storage'
-
+import apertureLogo from './assets/Aperture_logo.png';
+import apertureCircle from './assets/Aperture_circle.png';
 
 const NAV = [
   { id: 'home', name: 'Home', icon: Home },
@@ -98,7 +99,7 @@ export default function App() {
       <button className="absolute right-4 top-5 text-[#a6abc7] md:hidden" aria-label="Close menu" onClick={() => setMobileMenu(false)}><X size={22}/></button>
       <button className="flex items-center gap-3 px-3 pt-2 text-left" onClick={() => navigate('home')}>
         <div><img
-          src="src/assets/Aperture_circle.png"
+          src={apertureCircle}
           alt="Aperture"
           className="h-12 w-12 object-contain"
         /></div>
@@ -123,7 +124,7 @@ export default function App() {
     {mobileMenu && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={() => setMobileMenu(false)}/>}
     <main className="main-content">
       <header className="topbar">
-        <div className="flex items-center gap-3"><button className="rounded-lg p-2 text-white md:hidden" aria-label="Open menu" onClick={() => setMobileMenu(true)}><Menu size={21}/></button><div className="hidden text-[13px] text-[#a4aac5] lg:block"><img src="src/assets/Aperture_logo.png" className="h-30 w-60 object-contain"/></div><div className="font-display text-xl font-bold md:hidden">cine<span className="text-[#a58cfa]">verse</span></div></div>
+        <div className="flex items-center gap-3"><button className="rounded-lg p-2 text-white md:hidden" aria-label="Open menu" onClick={() => setMobileMenu(true)}><Menu size={21}/></button><div className="hidden text-[13px] text-[#a4aac5] lg:block"><img src={apertureLogo} className="h-30 w-60 object-contain"/></div><div className="font-display text-xl font-bold md:hidden">cine<span className="text-[#a58cfa]">verse</span></div></div>
         <div className="flex items-center gap-4"><form onSubmit={performSearch} className="search-field">
           <Search size={25} className="shrink-0 text-[#828eaf]"/><input aria-label="Search movies" placeholder="Search movies..." value={searchInput} onChange={e => setSearchInput(e.target.value)}/>
           <button aria-label="Submit search" type="submit" className="hidden text-xl text-[#a995f8] sm:block">↵</button>
