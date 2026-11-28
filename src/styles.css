@@ -54,3 +54,31 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 @utility text-gradient {
   @apply bg-linear-to-r from-[#D6C7FF] to-[#AB8BFF] bg-clip-text text-transparent;
 }
+
+/* Scrollbar width */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+/* Background of scrollbar */
+::-webkit-scrollbar-track {
+  background: #0d1125;
+}
+
+/* Draggable scrollbar */
+::-webkit-scrollbar-thumb {
+  background: #51417f;
+  border-radius: 10px;
+}
+
+/* Hover effect */
+::-webkit-scrollbar-thumb:hover {
+  background: #9876ff;
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #51417f #0d1125;
+}
