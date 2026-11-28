@@ -97,7 +97,11 @@ export default function App() {
     <aside className={`sidebar ${mobileMenu ? 'sidebar-open' : ''}`}>
       <button className="absolute right-4 top-5 text-[#a6abc7] md:hidden" aria-label="Close menu" onClick={() => setMobileMenu(false)}><X size={22}/></button>
       <button className="flex items-center gap-3 px-3 pt-2 text-left" onClick={() => navigate('home')}>
-        <div className="logo-mark"><Clapperboard size={23} strokeWidth={2.6}/></div>
+        <div><img
+          src="src/assets/Aperture_circle.png"
+          alt="Aperture"
+          className="h-12 w-12 object-contain"
+        /></div>
         <h1><span className="text-gradient text-2xl font-extrabold">APERTURE</span></h1>
       </button>
       <div className="mt-12 px-3 text-[12px] font-bold uppercase tracking-[.2em] text-white">Discover</div>
@@ -119,8 +123,12 @@ export default function App() {
     {mobileMenu && <div className="fixed inset-0 z-30 bg-black/60 md:hidden" onClick={() => setMobileMenu(false)}/>}
     <main className="main-content">
       <header className="topbar">
-        <div className="flex items-center gap-3"><button className="rounded-lg p-2 text-white md:hidden" aria-label="Open menu" onClick={() => setMobileMenu(true)}><Menu size={21}/></button><div className="hidden text-[13px] text-[#a4aac5] lg:block">Explore the world of cinema <span className="ml-1">✦</span></div><div className="font-display text-xl font-bold md:hidden">cine<span className="text-[#a58cfa]">verse</span></div></div>
-        <div className="flex items-center gap-4"><form onSubmit={performSearch} className="search-field"><Search size={17} className="shrink-0 text-[#828eaf]"/><input aria-label="Search movies" placeholder="Search movies..." value={searchInput} onChange={e => setSearchInput(e.target.value)}/><button aria-label="Submit search" type="submit" className="hidden text-xs text-[#a995f8] sm:block">↵</button></form><button className="avatar" onClick={() => navigate('favourites')} title="My favourites"><Heart size={17}/></button></div>
+        <div className="flex items-center gap-3"><button className="rounded-lg p-2 text-white md:hidden" aria-label="Open menu" onClick={() => setMobileMenu(true)}><Menu size={21}/></button><div className="hidden text-[13px] text-[#a4aac5] lg:block"><img src="src/assets/Aperture_logo.png" className="h-30 w-60 object-contain"/></div><div className="font-display text-xl font-bold md:hidden">cine<span className="text-[#a58cfa]">verse</span></div></div>
+        <div className="flex items-center gap-4"><form onSubmit={performSearch} className="search-field">
+          <Search size={25} className="shrink-0 text-[#828eaf]"/><input aria-label="Search movies" placeholder="Search movies..." value={searchInput} onChange={e => setSearchInput(e.target.value)}/>
+          <button aria-label="Submit search" type="submit" className="hidden text-xl text-[#a995f8] sm:block">↵</button>
+          </form>
+          <button className="avatar" onClick={() => navigate('favourites')} title="My favourites"><Heart size={17}/></button></div>
       </header>
       <div className="page-container">
         {section === 'home' && !searchQuery && !genre && hero && <section className="hero relative overflow-hidden rounded-[23px] border border-white/[.06]">
@@ -157,7 +165,7 @@ export default function App() {
           {!loading && !error && visibleMovies.length > 0 && !['favourites', 'watchlater'].includes(section) && totalPages > 1 && <div className="mt-10 flex items-center justify-center gap-3">
             <button className="pagination-button" disabled={page <= 1} onClick={() => { setPage(n => n - 1); window.scrollTo({ top: 500, behavior: 'smooth' }) }}><ArrowLeft size={16}/></button><span className="px-3 text-sm text-[#aab3d0]">Page <strong className="text-white">{page}</strong> of {totalPages}</span><button className="pagination-button" disabled={page >= totalPages} onClick={() => { setPage(n => n + 1); window.scrollTo({ top: 500, behavior: 'smooth' }) }}><ArrowRight size={16}/></button></div>}
         </section>
-        <footer className="flex flex-col justify-between gap-3 border-t border-[#232744] py-6 text-[11px] text-[#7883a3] sm:flex-row"><span>© {new Date().getFullYear()} Cineverse. Made for movie lovers.</span><span>Movie data by <a className="text-[#b0a0fa] hover:underline" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> · Not endorsed or certified by TMDB.</span></footer>
+        <footer className="flex flex-col justify-between gap-3 border-t border-[#232744] py-6 text-[11px] text-[#7883a3] sm:flex-row"><span>© {new Date().getFullYear()} Aperture. Made for movie lovers.</span><span>Movie data by <a className="text-[#b0a0fa] hover:underline" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> · Not endorsed or certified by TMDB.</span></footer>
       </div>
     </main>
     {selected && <MovieModal movie={selected} onClose={() => setSelected(null)} isFavourite={isFavourite(selected)} isWatchLater={isWatchLater(selected)} onFavourite={m => toggle(setFavourites, m)} onWatchLater={m => toggle(setWatchLater, m)} userRating={ratings[selected.id] || 0} onRate={(id, value) => setRatings(prev => ({ ...prev, [id]: value }))} />}
