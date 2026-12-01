@@ -5,17 +5,17 @@ A responsive, purple-blue movie discovery website built with **React, HTML, CSS,
 
 ## Features
 
-- 🎥 Featured movie hero with selectable highlights
-- 🔥 Trending, Popular, Top Rated, Coming Soon, and Now Playing categories
-- 🔎 Search movies by title
-- 🎭 Browse movies by genre
-- ⭐ TMDB community ratings and your own personal 1–10 ratings
-- ❤️ Save favourite movies
-- 🔖 Save movies to Watch Later
-- 🎬 Movie details popup with description, runtime, genres and YouTube trailer links (if TMDB provides one)
-- 📱 Responsive desktop and mobile layouts
-- 💾 Favourites, Watch Later and personal ratings persist in your browser using localStorage (no account required)
-- 📃 Pagination, skeleton loading cards, and useful empty/error states
+-  Featured movie hero with selectable highlights
+-  Trending, Popular, Top Rated, Coming Soon, and Now Playing categories
+-  Search movies by title
+-  Browse movies by genre
+-  TMDB community ratings and your own personal 1–10 ratings
+-  Save favourite movies
+-  Save movies to Watch Later
+-  Movie details popup with description, runtime, genres and YouTube trailer links (if TMDB provides one)
+-  Responsive desktop and mobile layouts
+-  Favourites, Watch Later and personal ratings persist in your browser using localStorage (no account required)
+-  Pagination, skeleton loading cards, and useful empty/error states
 
 ## Requirements
 
