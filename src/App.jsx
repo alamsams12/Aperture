@@ -2,10 +2,12 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, ArrowRight, Bookmark, ChevronDown, Clapperboard, Compass, Film, Heart, Home, Menu, Play, Search, Sparkles, Star, TrendingUp, X } from 'lucide-react'
 import MovieCard from './components/MovieCard'
 import MovieModal from './components/MovieModal'
+import UpcomingTable from "./components/UpcomingMovies";
 import { categories, genres, hasApiKey, imageUrl, tmdb } from './lib/tmdb'
 import { loadSaved, saveSaved } from './lib/storage'
-import apertureLogo from './assets/Aperture_logo.png';
-import apertureCircle from './assets/Aperture_circle.png';
+import apertureLogo from './assets/Aperture_logo.png'
+import apertureCircle from './assets/Aperture_circle.png'
+
 
 const NAV = [
   { id: 'home', name: 'Home', icon: Home },
@@ -171,6 +173,10 @@ export default function App() {
           {!loading && !error && visibleMovies.length > 0 && !['favourites', 'watchlater'].includes(section) && totalPages > 1 && <div className="mt-10 flex items-center justify-center gap-3">
             <button className="pagination-button" disabled={page <= 1} onClick={() => { setPage(n => n - 1); window.scrollTo({ top: 500, behavior: 'smooth' }) }}><ArrowLeft size={16}/></button><span className="px-3 text-sm text-[#aab3d0]">Page <strong className="text-white">{page}</strong> of {totalPages}</span><button className="pagination-button" disabled={page >= totalPages} onClick={() => { setPage(n => n + 1); window.scrollTo({ top: 500, behavior: 'smooth' }) }}><ArrowRight size={16}/></button></div>}
         </section>
+
+        {/* Upcoming movies table */}
+        {section === "home" && <UpcomingTable />}
+
         <footer className="flex flex-col justify-between gap-3 border-t border-[#232744] py-6 text-[11px] text-[#7883a3] sm:flex-row"><span>© {new Date().getFullYear()} Aperture. Made for movie lovers.</span><span>Movie data by <a className="text-[#b0a0fa] hover:underline" href="https://www.themoviedb.org/" target="_blank" rel="noreferrer">TMDB</a> · Not endorsed or certified by TMDB.</span></footer>
       </div>
     </main>
