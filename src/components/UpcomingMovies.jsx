@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
 const BASE_URL = "https://api.themoviedb.org/3";
@@ -44,6 +43,7 @@ export default function UpcomingTable() {
   const [monthDetails] = useState(getMonthDetails);
 
   const { startDate, endDate, monthName } = monthDetails;
+  const [expandedMovie, setExpandedMovie] = useState(null);
 
   // Fetch genres once
   useEffect(() => {
@@ -214,10 +214,15 @@ export default function UpcomingTable() {
 
               <tbody>
                 {movies.map((movie) => (
-                  <tr
-                    key={movie.id}
-                    className="border-b border-white/5 transition-colors hover:bg-purple-500/10"
-                  >
+                  <React.Fragment key={movie.id}>
+                    <tr
+                      onClick={() =>
+                        setExpandedMovie(
+                          expandedMovie === movie.id ? null : movie.id
+                        )
+                      }
+                      className="cursor-pointer border-b border-white/5 hover:bg-purple-500/10"
+                    >
 
                     {/* Poster and title */}
                     <td className="px-6 py-4">
@@ -265,6 +270,20 @@ export default function UpcomingTable() {
                     </td>
 
                   </tr>
+                  {expandedMovie === movie.id && (
+                      <tr className="bg-[#191630]">
+                        <td colSpan={4} className="px-6 py-5">
+                          <h3 className="mb-2 font-bold text-purple-300">
+                            Movie Overview
+                          </h3>
+
+                          <p className="text-sm text-gray-300">
+                            {movie.overview || "No description available."}
+                          </p>
+                        </td>
+                      </tr>
+                    )}
+                    </React.Fragment>
                 ))}
               </tbody>
             </table>
