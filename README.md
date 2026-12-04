@@ -1,4 +1,3 @@
-# Apeture 🎬
 # Aperture 🎬
 
 A responsive, purple-blue movie discovery website built with **React, HTML, CSS, Tailwind CSS, JavaScript and Vite**. Powered by the TMDB API. Made to be easy to study, modify, and extend as a beginner.
